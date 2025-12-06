@@ -1,8 +1,10 @@
 // src/services/api.js
 import axios from "axios";
 
+// In production, frontend is served from backend (same origin)
+// In development, backend runs on localhost:5000
 const API = axios.create({
-  baseURL: "http://localhost:5000", // your backend
+  baseURL: process.env.NODE_ENV === "production" ? "" : "http://localhost:5000",
 });
 
 // attach token automatically if present
